@@ -1,0 +1,31 @@
+import { chatReducer } from "@/reducer/ChatReducer";
+import { Message } from "@/types/Message";
+import { createContext, ReactNode, useReducer } from "react";
+
+type ChatContext = {
+    chat : Message[];
+    addMessage : (user:string , text:string) => void
+}
+
+export const ChatContext = createContext< ChatContext| null>(null);
+
+export const ChatProvider = ({children} : {children:ReactNode}) => {
+
+    const [chat, dispatch] = useReducer(chatReducer, []);
+
+    const addMessage = (user:string, text:string) =>{
+        dispatch({
+            type:'add',
+            payload: {
+                user: user,
+                text: text
+            }
+        })
+    }
+
+    return(
+        <ChatContext.Provider value={{chat, addMessage}}>
+            {children}
+        </ChatContext.Provider>
+    )
+}
